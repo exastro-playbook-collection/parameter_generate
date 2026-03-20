@@ -21,12 +21,12 @@
 
 ### Notes
 
-AnsibleサーバーにPython2、Python3を両方ともインストールしている環境で本Roleを利用してインストールすると、ansibleが動作するPythonとパラメータ生成共通部品インストール先Pythonが食い違ってしまい、正しく動作しない場合があります  
+AnsibleサーバーにPython3を両方ともインストールしている環境で本Roleを利用してインストールすると、ansibleが動作するPythonとパラメータ生成共通部品インストール先Pythonが食い違ってしまい、正しく動作しない場合があります  
 上記のような環境では本Roleでインストール後、以下の方法で正しくパラメータ共通部品がインストールされているかご確認ください  
 
 * インストール状況確認手順  
-1. ansible --version を実行し、ansibleが動作しているPythonがPython2かPython3かを確認する  
-2. Python2の場合はpip2 list、Python3の場合はpip3 listを実行し、parametergenerateパッケージが存在することを確認する  
+1. ansible --version を実行し、ansibleが動作しているPythonがPython3を確認する  
+2. pip3 listを実行し、parametergenerateパッケージが存在することを確認する  
 3. ansibleが動作しているPythonパッケージにparametergenerateが存在しなかった場合、以下の手動インストール手順でインストールを行ってください  
 
 * 手動インストール手順  
@@ -36,24 +36,20 @@ AnsibleサーバーにPython2、Python3を両方ともインストールして�
     sudo mkdir -p /usr/share/ansible/plugins/action/  
     sudo cp action_plugins/parameter_generate.py /usr/share/ansible/plugins/action/parameter_generate.py  
 3. オンラインの場合、以下コマンドを実行
-    - ansibleがPython2で動作している場合  
-        sudo pip2 install parametergenerate/  
-    - ansibleがPython3で動作している場合  
-        sudo pip3 install parametergenerate/  
+    
+    sudo pip3 install parametergenerate/  
 4. オフラインの場合、以下コマンドを実行
-    - ansibleがPython2で動作している場合  
-        sudo pip2 install parametergenerate/ --no-index --find-links=../../../packages/ -r ../../../requirement.txt
-    - ansibleがPython3で動作している場合  
-        sudo pip3 install parametergenerate/ --no-index --find-links=../../../packages/ -r ../../../requirement.txt
+    
+    sudo pip3 install parametergenerate/ --no-index --find-links=../../../packages/ -r ../../../requirement.txt
 
 ## Supports
 
 パラメータ生成共通部品は以下環境での動作をサポートします。
 
 - Ansibleサーバー（本ロールのインストール先）
-  - OS：RHEL7.5（CentOS7.5）
-  - Ansible：Version 2.7
-  - Python：2.7 or 3.6
+  - Linux系OS（AlmaLinux8.10）
+    * Ansible バージョン 2.18.0 以上 (動作確認バージョン [core 2.18.1])
+    * Python バージョン 3.12以上  (動作確認バージョン 3.12.1)
 - 対象ホスト側（パラメータ生成共通部品の解析対象）
   - 利用する収集ロールに準拠します
 
@@ -84,13 +80,12 @@ AnsibleサーバーにPython2、Python3を両方ともインストールして�
     ```
     [local]
     localhost
-
+    
     [local:vars]
     ansible_python_interpreter=/usr/bin/python3
     ansible_become_pass=<sudoパスワード>
     ```
-    (*) AnsibleをPython2で動作させる場合、ansible_python_interpreterの定義は不要
-
+    
 * Command
     ```
     ansible-playbook -c local -i <Inventory> <Playbook>
